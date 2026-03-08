@@ -8,6 +8,11 @@ const PORT = process.env.PORT || 3001;
 app.use(cors());
 app.use(express.json());
 
+// Root route to verify API is live
+app.get('/', (req, res) => {
+  res.send('Inventory Search API is running!');
+});
+
 // GET /search
 app.get('/search', (req, res) => {
   const { q, category, minPrice, maxPrice } = req.query;
